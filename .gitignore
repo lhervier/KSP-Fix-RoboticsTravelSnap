@@ -1,0 +1,4 @@
+obj/
+GameData/KSPFixRoboticsTravelSnap/*.dll
+GameData/*.zip
+__pycache__/
