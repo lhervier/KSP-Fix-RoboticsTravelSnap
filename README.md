@@ -208,18 +208,38 @@ With [Robotics Load Shift Fix](https://github.com/lhervier/KSP-Fix-RoboticsLoadS
 of a robotic part still while its vessel is on rails after a load, a servo resumes exactly where it was saved. Without
 it, this mod works as well: the moving part may drift a little towards its target while the vessel loads.
 
-## Work in progress
+## Checked
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+Played by hand, in the install and with the saves of [Checking the culprit](#checking-the-culprit), with this mod and
+without it.
 
-- **A piston in time warp**, while moving: with the mod, it should stop during the time warp and
-  go on at its speed afterwards, as the hinge and the rotation servo do.
-- **A servo moving at full speed when the time warp starts**: with the mod, it should stop and start again from rest,
-  with no more than the jolt of a normal start.
-- **A robotic controller (KAL-1000) playing a sequence** when saving or starting a time warp: with the mod, the servos
-  it drives should resume with the sequence, without a snap.
-- **A locked servo, or a servo whose motor is off**, saved and loaded: with the mod, it should behave as on stock.
+- **A piston in time warp.** [travel-snap-piston.sfs](diag/travel-snap-piston.sfs): set **Target extension** to
+  **2.4**, start a time warp at **5×** at once, go back to normal time after a few seconds. Without this mod, the
+  piston was frozen during the time warp, and its rod shoots out at many times its traverse speed when normal time
+  comes back, to catch up with all the travel its intermediate target covered meanwhile; the longer the time warp, the
+  farther. With this mod, it stops during the time warp, and goes on extending at 0.05 m/s.
+- **A servo already moving at full speed when the time warp starts.**
+  [travel-snap-hinge.sfs](diag/travel-snap-hinge.sfs): set **Target angle** to **60**, wait a second or two, start a
+  time warp at **5×**, go back to normal time after a few seconds. With this mod, the hinge stops during the time warp,
+  and goes on turning at 20°/s at once when normal time comes back, without a jolt.
+- **A locked servo, saved and loaded.** [travel-snap-rotation.sfs](diag/travel-snap-rotation.sfs), whose G-11 hinge
+  is locked at 45°: save the game and load it. With this mod, the hinge stays locked at 45°: a locked servo keeps its
+  lock angle, and the mod does not give it back an intermediate target.
+- **A robotic controller (KAL-1000) playing a sequence.** [travel-snap-kal.sfs](diag/travel-snap-kal.sfs): the
+  vessel of [Saving while a piston moves](#saving-while-a-piston-moves), its piston's traverse speed set to 0.5 m/s,
+  with a KAL-1000 whose only track drives the piston's **Target extension** from 0 to 2.4 over a sequence of 24 seconds.
+  Open the KAL-1000 editor from its part action window and play the sequence; after a few seconds, save the game and
+  load it, or start a time warp at **5×** and go back to normal time. The controller keeps playing while the vessel is
+  still frozen, a fraction of a second after a load or after the time warp. Without this mod, the piston's
+  intermediate target follows it meanwhile, and the motor catches up at once, at full force: the vessel jolts. With
+  this mod, the intermediate target waits, then the piston catches up with the sequence at its own traverse speed, and
+  follows it again; the vessel barely moves.
+- **A servo whose motor is off, saved and loaded.** [travel-snap-hinge.sfs](diag/travel-snap-hinge.sfs): set
+  **Target angle** to **60**, and after a second, turn the hinge's **Motor** off in its part action window; save the
+  game and load it. With this mod, as without it: the motor stays off, and the mod leaves the hinge alone. On both, the
+  hinge held its load before the save and gives way under it after the load, a stock behaviour of its own. A piston
+  cannot be checked this way: on stock, the motor of a piston turned off from its part action window starts again by
+  itself.
 
 ## Install
 
